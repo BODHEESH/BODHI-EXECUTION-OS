@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,7 +31,7 @@ export default function ExecutionPlanPage() {
       const response = await fetch(
         `/api/weekly-plan?userId=${currentUser}&startDate=${startDate}&endDate=${endDate}`
       );
-      const data = await response.json();
+      const data = await jsonList(response);
       setWeekData(data);
 
       // Calculate weekly score

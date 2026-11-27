@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -86,7 +87,7 @@ export default function ContentPage() {
     try {
       setIsLoading(true);
       const response = await fetch(`/api/content?userId=${currentUser}`);
-      const data = await response.json();
+      const data = await jsonList(response);
       setContent(data);
     } catch (error) {
       console.error("Failed to fetch content:", error);

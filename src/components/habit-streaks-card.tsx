@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,7 +33,7 @@ export function HabitStreaksCard({ userId, compact = false }: HabitStreaksCardPr
     try {
       setIsLoading(true);
       const response = await fetch(`/api/habit-streaks?userId=${userId}`);
-      const data = await response.json();
+      const data = await jsonList(response);
       setStreaks(data);
     } catch (error) {
       console.error("Failed to fetch streaks:", error);

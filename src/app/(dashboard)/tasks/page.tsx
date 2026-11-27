@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { useState, useEffect } from "react";
 import { Task } from "@/lib/schemas";
@@ -85,7 +86,7 @@ export default function TasksPage() {
     try {
       setIsLoading(true);
       const response = await fetch(`/api/tasks?userId=${currentUser}`);
-      const data = await response.json();
+      const data = await jsonList(response);
       setTasks(data);
     } catch (error) {
       console.error("Failed to fetch tasks:", error);

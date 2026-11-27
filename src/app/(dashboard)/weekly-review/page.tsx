@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -39,10 +40,10 @@ export default function WeeklyReviewPage() {
         fetch(`/api/business?userId=${currentUser}`),
       ]);
 
-      const tasks = await tasksRes.json();
-      const trackers = await trackersRes.json();
-      const content = await contentRes.json();
-      const business = await businessRes.json();
+      const tasks = await jsonList(tasksRes);
+      const trackers = await jsonList(trackersRes);
+      const content = await jsonList(contentRes);
+      const business = await jsonList(businessRes);
 
       // Filter for this week
       const weekTrackers = trackers.filter((t: any) => {

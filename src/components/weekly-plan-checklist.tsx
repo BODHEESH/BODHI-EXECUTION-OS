@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,7 +55,7 @@ export function WeeklyPlanChecklist({ userId, compact = false, showOnlyToday = f
       const response = await fetch(
         `/api/weekly-plan?userId=${userId}&startDate=${startDate}&endDate=${endDate}`
       );
-      const data = await response.json();
+      const data = await jsonList(response);
 
       // Create a map of existing data
       const dataMap = new Map(data.map((d: any) => [d.date, d]));

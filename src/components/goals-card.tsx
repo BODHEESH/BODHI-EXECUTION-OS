@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,7 +39,7 @@ export function GoalsCard({ userId, compact = false }: GoalsCardProps) {
     try {
       setIsLoading(true);
       const response = await fetch(`/api/goals?userId=${userId}&status=IN_PROGRESS`);
-      const data = await response.json();
+      const data = await jsonList(response);
       setGoals(data);
     } catch (error) {
       console.error("Failed to fetch goals:", error);

@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, CheckCircle, Clock, DollarSign, Video, Package, Target, TrendingUp } from "lucide-react";
@@ -45,13 +46,13 @@ export default function DashboardPage() {
       
       // Fetch today's tasks
       const tasksResponse = await fetch(`/api/tasks?userId=${currentUser}`);
-      const tasksData = await tasksResponse.json();
+      const tasksData = await jsonList(tasksResponse);
       const todayTasksList = tasksData.filter((task: Task) => task.status === 'TODAY');
       setTodayTasks(todayTasksList);
 
       // Fetch weekly habit score
       const weeklyResponse = await fetch(`/api/daily-tracker?userId=${currentUser}`);
-      const weeklyData = await weeklyResponse.json();
+      const weeklyData = await jsonList(weeklyResponse);
       if (weeklyData.length > 0) {
         const latestWeek = weeklyData.slice(-7);
         const totalPossibleScore = latestWeek.length * 6; // Assuming 6 habits per day
@@ -68,7 +69,7 @@ export default function DashboardPage() {
 
       // Fetch content pipeline
       const contentResponse = await fetch(`/api/content?userId=${currentUser}`);
-      const contentData = await contentResponse.json();
+      const contentData = await jsonList(contentResponse);
       const thisWeek = new Date();
       const weekStart = new Date(thisWeek.setDate(thisWeek.getDate() - thisWeek.getDay()));
       const weekEnd = new Date(thisWeek.setDate(thisWeek.getDate() - thisWeek.getDay() + 6));
@@ -84,7 +85,7 @@ export default function DashboardPage() {
 
       // Fetch business data
       const businessResponse = await fetch(`/api/business?userId=${currentUser}`);
-      const businessData = await businessResponse.json();
+      const businessData = await jsonList(businessResponse);
       
       // Calculate monthly profit
       const currentMonth = new Date().getMonth();

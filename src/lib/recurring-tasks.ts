@@ -1,3 +1,4 @@
+import { jsonList } from "@/lib/safe-json";
 /**
  * Recurring Tasks Automation Utilities
  */
@@ -80,7 +81,7 @@ function calculateNextDueDate(currentDate: Date, frequency: string): Date {
 export async function checkAndCreateDueRecurringTasks(userId: string): Promise<void> {
   try {
     const response = await fetch(`/api/tasks?userId=${userId}`);
-    const tasks = await response.json();
+    const tasks = await jsonList(response);
 
     const recurringTasks = tasks.filter(
       (task: any) => task.isRecurring && task.status === 'DONE'

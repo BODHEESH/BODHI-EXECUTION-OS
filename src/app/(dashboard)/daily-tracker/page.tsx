@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -91,7 +92,7 @@ export default function DailyTrackerPage() {
       
       // Fetch selected date's data
       const todayResponse = await fetch(`/api/daily-tracker?date=${selectedDate}&userId=${currentUser}`);
-      const todayResult = await todayResponse.json();
+      const todayResult = await jsonList(todayResponse);
       
       if (todayResult && todayResult.length > 0) {
         setTodayData(todayResult[0]);
@@ -118,7 +119,7 @@ export default function DailyTrackerPage() {
 
       // Fetch weekly data
       const weeklyResponse = await fetch(`/api/daily-tracker?userId=${currentUser}`);
-      const weeklyResult = await weeklyResponse.json();
+      const weeklyResult = await jsonList(weeklyResponse);
       setWeeklyData(weeklyResult);
     } catch (error) {
       console.error('Failed to fetch data:', error);

@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -100,7 +101,7 @@ export default function BusinessPage() {
     try {
       setIsLoading(true);
       const response = await fetch(`/api/business?userId=${currentUser}`);
-      const data = await response.json();
+      const data = await jsonList(response);
       setBusiness(data);
     } catch (error) {
       console.error("Failed to fetch business data:", error);
@@ -114,7 +115,7 @@ export default function BusinessPage() {
     
     try {
       const response = await fetch(`/api/business?monthly=profit&userId=${currentUser}`);
-      const data = await response.json();
+      const data = (response.ok ? await response.json() : {});
       setMonthlyProfit(data.profit || 0);
     } catch (error) {
       console.error("Failed to fetch monthly profit:", error);

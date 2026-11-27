@@ -1,4 +1,5 @@
 "use client";
+import { jsonList } from "@/lib/safe-json";
 
 import { useEffect, useState } from "react";
 
@@ -25,7 +26,7 @@ export function useReminders(userId: string | undefined) {
       try {
         // Check if today's tracker is updated
         const trackerRes = await fetch(`/api/daily-tracker?userId=${userId}&date=${today}`);
-        const trackerData = await trackerRes.json();
+        const trackerData = await jsonList(trackerRes);
         
         if (!trackerData || trackerData.length === 0) {
           newReminders.push({
@@ -58,7 +59,7 @@ export function useReminders(userId: string | undefined) {
 
         // Check for pending TODAY tasks
         const tasksRes = await fetch(`/api/tasks?userId=${userId}`);
-        const tasks = await tasksRes.json();
+        const tasks = await jsonList(tasksRes);
         const todayTasks = tasks.filter((t: any) => t.status === 'TODAY');
         
         if (todayTasks.length > 0) {
@@ -75,7 +76,7 @@ export function useReminders(userId: string | undefined) {
 
         // Check for pending payments
         const businessRes = await fetch(`/api/business?userId=${userId}`);
-        const business = await businessRes.json();
+        const business = await jsonList(businessRes);
         const pendingPayments = business.filter((b: any) => b.paymentStatus === 'PENDING');
         
         if (pendingPayments.length > 0) {
