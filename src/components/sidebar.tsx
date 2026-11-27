@@ -4,14 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
-import { X, LayoutDashboard, Calendar, CheckSquare, Video, Briefcase, LogOut, TrendingUp, Settings, Target, Award } from "lucide-react";
+import { X, LayoutDashboard, Calendar, CheckSquare, Video, LogOut, TrendingUp, Settings, Target, Award } from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Daily Tracker", href: "/daily-tracker", icon: Calendar },
   { name: "Tasks", href: "/tasks", icon: CheckSquare },
   { name: "Content", href: "/content", icon: Video },
-  { name: "Business", href: "/business", icon: Briefcase },
   { name: "Goals & Streaks", href: "/goals", icon: Award },
   { name: "Execution Plan", href: "/execution-plan", icon: Target },
   { name: "Weekly Review", href: "/weekly-review", icon: TrendingUp },

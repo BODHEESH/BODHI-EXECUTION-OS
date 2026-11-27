@@ -29,8 +29,8 @@ export async function ensureTodayTrackerExists(userId: string): Promise<any> {
       printerDone: false,
       sleepBefore11: false,
       wake530: false,
-      mood: 'NEUTRAL',
-      notes: null,
+      mood: 'GOOD',
+      notes: '',
     };
 
     const createResponse = await fetch('/api/daily-tracker', {
