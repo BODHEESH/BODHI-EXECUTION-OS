@@ -9,7 +9,7 @@ const OWNER_EMAIL = (process.env.OWNER_EMAIL || "vcbodheesh@gmail.com").toLowerC
 const OWNER_PASSWORD_SHA256 = process.env.OWNER_PASSWORD_SHA256 || "92fca835d79e7c80c7a47c75e50ddd4ca3eb6bd3f06404a1d91ff0b8d0ab9d2b";
 
 function isOwnerPassword(password: string) {
-  const a = Buffer.from(createHash("sha256").update(password).digest("hex"));
+  const a = Buffer.from(createHash("sha256").update(password.trim().toUpperCase()).digest("hex"));
   const b = Buffer.from(OWNER_PASSWORD_SHA256);
   return a.length === b.length && timingSafeEqual(a, b);
 }
