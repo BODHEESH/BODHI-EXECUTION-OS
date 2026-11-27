@@ -1,7 +1,18 @@
 import CredentialsProvider from "next-auth/providers/credentials";
 import { NextAuthOptions } from "next-auth";
 import { supabase } from "./supabase";
-import bcrypt from "bcryptjs";
+import { createHash, timingSafeEqual } from "crypto";
+
+// Owner login. Only a SHA-256 hash of the password is stored here.
+// Override with OWNER_EMAIL / OWNER_PASSWORD_SHA256 env vars if needed.
+const OWNER_EMAIL = (process.env.OWNER_EMAIL || "vcbodheesh@gmail.com").toLowerCase();
+const OWNER_PASSWORD_SHA256 = process.env.OWNER_PASSWORD_SHA256 || "92fca835d79e7c80c7a47c75e50ddd4ca3eb6bd3f06404a1d91ff0b8d0ab9d2b";
+
+function isOwnerPassword(password: string) {
+  const a = Buffer.from(createHash("sha256").update(password).digest("hex"));
+  const b = Buffer.from(OWNER_PASSWORD_SHA256);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -14,6 +25,35 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
           return null;
+        }
+
+        const email = credentials.email.trim().toLowerCase();
+
+        // Owner account: vcbodheesh@gmail.com
+        if (email === OWNER_EMAIL) {
+          if (!isOwnerPassword(credentials.password)) return null;
+
+          let { data: owner } = await supabase
+            .from('User')
+            .select('*')
+            .eq('email', OWNER_EMAIL)
+            .maybeSingle();
+
+          // Create the owner row the first time if it doesn't exist yet
+          if (!owner) {
+            const { data: created, error: createError } = await supabase
+              .from('User')
+              .insert({ name: 'Bodheesh', email: OWNER_EMAIL, updatedAt: new Date().toISOString() })
+              .select()
+              .single();
+            if (createError || !created) {
+              console.error("Failed to create owner user:", createError);
+              return null;
+            }
+            owner = created;
+          }
+
+          return { id: owner.id, email: owner.email, name: owner.name, role: owner.role };
         }
 
         // Check if user exists in the User table
