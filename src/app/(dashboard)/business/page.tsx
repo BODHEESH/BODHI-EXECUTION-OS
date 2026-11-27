@@ -115,7 +115,7 @@ export default function BusinessPage() {
     
     try {
       const response = await fetch(`/api/business?monthly=profit&userId=${currentUser}`);
-      const data = (response.ok ? await response.json() : {});
+      const data = (response.ok ? await response.json() : {}) as any;
       setMonthlyProfit(data.profit || 0);
     } catch (error) {
       console.error("Failed to fetch monthly profit:", error);
