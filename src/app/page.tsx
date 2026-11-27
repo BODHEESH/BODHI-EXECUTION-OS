@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GetStartedButton } from "@/components/get-started-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Circle, Target, Video, Package, TrendingUp } from "lucide-react";
@@ -15,11 +16,7 @@ export default function HomePage() {
             Complete productivity tracking system for managing habits, tasks, content pipeline, and business operations.
           </p>
           <div className="mt-8">
-            <Link href="/login">
-              <Button size="lg" className="mr-4">
-                Get Started
-              </Button>
-            </Link>
+            <GetStartedButton />
             <Link href="#features">
               <Button variant="outline" size="lg">
                 Learn More

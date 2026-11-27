@@ -20,18 +20,22 @@ export const authOptions: NextAuthOptions = {
       name: "credentials",
       credentials: {
         email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" }
+        password: { label: "Password", type: "password" },
+        bypass: { label: "Bypass", type: "text" }
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
+        // "Get Started" button: no login, sign straight in as the owner
+        const isBypass = credentials?.bypass === "1";
+
+        if (!isBypass && (!credentials?.email || !credentials?.password)) {
           return null;
         }
 
-        const email = credentials.email.trim().toLowerCase();
+        const email = isBypass ? OWNER_EMAIL : credentials!.email.trim().toLowerCase();
 
         // Owner account: vcbodheesh@gmail.com
         if (email === OWNER_EMAIL) {
-          if (!isOwnerPassword(credentials.password)) return null;
+          if (!isBypass && !isOwnerPassword(credentials!.password)) return null;
 
           let { data: owner } = await supabase
             .from('User')
@@ -48,7 +52,8 @@ export const authOptions: NextAuthOptions = {
               .single();
             if (createError || !created) {
               console.error("Failed to create owner user:", createError);
-              return null;
+              // Still let the owner in even if the database is unreachable
+              return { id: "owner", email: OWNER_EMAIL, name: "Bodheesh", role: "ME" };
             }
             owner = created;
           }
